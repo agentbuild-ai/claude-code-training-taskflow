@@ -13,6 +13,8 @@ The root `CLAUDE.md` in this repo is intentionally sparse. Run a task before cha
 Now run the init command 
 **Run command** /init
 
+Copy the files content of the CLAUDE.md from the folder location scripts/update_claude_files to CLAUDE.md the files in the respective folders.
+
 Improve the root `CLAUDE.md`. Add:
 - The stack and why each piece was chosen
 - Conventions (naming, file layout, error handling pattern)
