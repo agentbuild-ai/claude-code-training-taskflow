@@ -54,7 +54,7 @@
               @if (assigneeName(task.assignee_id); as assignee) {
                 <div class="text-xs text-slate-400">Assigned to {{ assignee }}</div>
               }
-              <div class="flex items-center justify-between mt-2">
+              <div class="flex items-center gap-2 mt-2">
                 <select
                   [ngModel]="task.status"
                   (ngModelChange)="tasksService.updateStatus(task.id, $event)"
