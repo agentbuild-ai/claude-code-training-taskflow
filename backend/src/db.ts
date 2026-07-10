@@ -49,6 +49,22 @@ export function initSchema(): void {
       updated_at  TEXT    NOT NULL DEFAULT (datetime('now'))
     );
   `)
+
+  // ── Migration pattern for columns added to existing tables ────────────────
+  // CREATE TABLE IF NOT EXISTS is a no-op on an existing DB, so new columns
+  // require a separate ALTER TABLE. Guard with PRAGMA table_info so the
+  // migration is idempotent and won't fail on a fresh install.
+  //
+  // Example — adding priority and due_date to tasks:
+  //
+  //   const taskCols = (db.prepare('PRAGMA table_info(tasks)').all() as { name: string }[]).map(c => c.name)
+  //   if (!taskCols.includes('priority')) {
+  //     db.exec(`ALTER TABLE tasks ADD COLUMN priority TEXT NOT NULL DEFAULT 'medium'
+  //                                CHECK(priority IN ('low','medium','high'))`)
+  //   }
+  //   if (!taskCols.includes('due_date')) {
+  //     db.exec(`ALTER TABLE tasks ADD COLUMN due_date TEXT`)
+  //   }
 }
 
 export default db

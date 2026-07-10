@@ -1,0 +1,32 @@
+{
+  "hooks": {
+    "PostToolUse": [
+      {
+        "matcher": "Edit|Write",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "cd backend && npm test --runInBand 2>&1 | tail -40"
+          }
+        ]
+      }
+    ],
+    "PreToolUse": [
+      {
+        "matcher": "Bash",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "echo \"[$(date -u)] $CLAUDE_TOOL_INPUT\" >> .claude/audit.log; if echo \"$CLAUDE_TOOL_INPUT\" | grep -qE 'git push|git commit'; then echo 'BLOCKED: git push/commit requires human review.' >&2; exit 1; fi"
+          }
+        ]
+      }
+    ]
+  },
+  "mcpServers": {
+    "taskflow-db": {
+      "command": "npx",
+      "args": ["-y", "@modelcontextprotocol/server-sqlite", "backend/taskflow.db"]
+    }
+  }
+}

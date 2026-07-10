@@ -10,6 +10,9 @@ The root `CLAUDE.md` in this repo is intentionally sparse. Run a task before cha
 
 ## Core
 
+Now run the init command 
+**Run command** /init
+
 Improve the root `CLAUDE.md`. Add:
 - The stack and why each piece was chosen
 - Conventions (naming, file layout, error handling pattern)
@@ -38,6 +41,6 @@ Then write a `/review` skill that checks for common issues specific to this proj
 
 ## Stretch
 
-Use `/context` to compare token cost: your original thin `CLAUDE.md` vs. your improved root version (and the subdirectory one, if you built it).
+Use `/usage` to compare token cost: note the number before and after loading your improved `CLAUDE.md` — your original thin version vs. your improved root version (and the subdirectory one, if you built it).
 
 **You're done when:** you can state a concrete number-backed tradeoff — not "the rich one is better," but *how much* more it costs and whether that's worth it for this project's size.
