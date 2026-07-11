@@ -1,6 +1,6 @@
-# Lab 4b — Custom Commands as Feature Factories (45 min)
+# Lab 4 — Custom Commands as Feature Factories (45 min)
 
-> **Expert track.** This lab introduces custom slash commands as team-shared, version-controlled AI workflows — used here to orchestrate parallel sub-agents that build a complete backend feature from a single natural-language description.
+> **Expert track.** This lab introduces custom slash commands as team-shared, version-controlled AI workflows — used here to orchestrate parallel sub-agents that build a complete full-stack feature (backend **and** frontend) from a single natural-language description.
 
 ---
 
@@ -28,7 +28,8 @@ Confirm the command is available by typing `/build` — you should see `build-fe
 ### Step 2: Run it
 
 ```
-/build-feature add task comments: users can post text comments on tasks. Each comment has a body (required) and an optional author_id. Comments are nested under tasks — list and create via /tasks/:id/comments, delete via /comments/:id.
+/build-feature build the feature described in scripts/specs/priority-tags.md — read that file and implement all the requirements in it.
+
 ```
 
 Let it run without intervening.
@@ -36,15 +37,16 @@ Let it run without intervening.
 ### Step 3: Watch what happens
 
 Specifically watch for:
-- Three sub-agents spawning: schema/types, routes, tests
-- Each agent reading the *real* pattern files before writing anything
+- Four sub-agents spawning: schema/types, routes, tests, and frontend (model + service + component)
+- Each agent reading the *real* pattern files before writing anything — the frontend agent reads `task-board.component.ts`/`.html` to match the Angular signals + Tailwind style
 - The PostToolUse hook (from Lab 3) firing test runs after each file change
-- The coordinator reconciling any conflicts before the final `npm test` run
+- The coordinator reconciling any conflicts, verifying the frontend model matches the backend types field-for-field, before the final `npm test` and `tsc --noEmit` runs
 
 ### Step 4: Verify
 
 ```bash
 cd backend && npm test
+cd ../frontend && npx tsc --noEmit -p tsconfig.app.json
 ```
 
 Then:
@@ -53,11 +55,11 @@ Then:
 git diff --stat
 ```
 
-You should see 6 files changed/created: `db.ts`, `types.ts`, `routes/comments.ts`, `app.ts`, `tests/comments.test.ts`, `tests/helpers.ts`.
+You should see the backend files — `db.ts`, `types.ts`, `routes/comments.ts`, `app.ts`, `tests/comments.test.ts`, `tests/helpers.ts` — **plus** the frontend files the fourth agent added: a new `frontend/src/app/models/comment.ts`, a new `frontend/src/app/services/comments.service.ts`, and edits to the `task-board` component that surface comments in the UI.
 
-**You're done when:** tests are green and `git diff --stat` shows those 6 files — from one slash command.
+**You're done when:** backend tests are green, the frontend typecheck passes, and `git diff --stat` shows both the backend and frontend files — from one slash command.
 
-> **The "Aha!":** This is not a code generator running templates. Claude read `tasks.ts` and replicated its exact error handling pattern, SQL style, and status codes — in three files simultaneously. No template could do that for an unfamiliar codebase.
+> **The "Aha!":** This is not a code generator running templates. Claude read `tasks.ts` and replicated its exact error-handling pattern, SQL style, and status codes — and, in the same run, read `task-board.component.ts` and matched its Angular signals + Tailwind conventions on the frontend. Four files' worth of layers, built simultaneously. No template could do that for an unfamiliar codebase.
 
 ---
 
@@ -68,7 +70,8 @@ The power of a custom command over a raw prompt is that constraints are *permane
 ### Step 1: Reset
 
 ```bash
-git checkout -- backend/
+git checkout -- backend/ frontend/
+git clean -fd backend/ frontend/   # drop the new comment files the run created
 ```
 
 ### Step 2: Add a TDD constraint
