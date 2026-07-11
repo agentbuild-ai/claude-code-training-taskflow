@@ -6,6 +6,7 @@
 
 Run this single prompt:
 
+**Command to run** 
 > "Fix all failing tests in backend/tests/. Don't change test assertions — fix the implementation."
 
 Let it run without intervening. Watch it plan, edit files, run tests, and iterate.
